@@ -73,13 +73,18 @@ print('Biased coin heads proportion:', np.mean(biased_sample == 'H'))
 
 ## Example 4: Binomial probability and moments
 ```python
-from math import comb
+import numpy as np
 
 n = 5
 p = 0.4
 k = 2
 
-probability = comb(n, k) * (p ** k) * ((1 - p) ** (n - k))
+# Compute nCk without external modules
+numerator = np.prod(np.arange(n - k + 1, n + 1))
+denominator = np.prod(np.arange(1, k + 1))
+nck = numerator / denominator
+
+probability = nck * (p ** k) * ((1 - p) ** (n - k))
 expected_value = n * p
 variance = n * p * (1 - p)
 
@@ -89,14 +94,15 @@ print('Var(X):', variance)
 ```
 
 ### Line-by-line explanation
-1. Import `comb` for combinations.
+1. Import NumPy.
 2. Set number of trials.
 3. Set success probability.
 4. Set the success count to calculate.
-5. Compute the exact binomial probability.
-6. Compute the expected value.
-7. Compute the variance.
-8. Print the results.
+5. Compute `nCk` using products of integer ranges.
+6. Compute the exact binomial probability.
+7. Compute the expected value.
+8. Compute the variance.
+9. Print the results.
 
 ## Quick practice tasks
 - Change the demand probabilities and see how the simulated proportions move.

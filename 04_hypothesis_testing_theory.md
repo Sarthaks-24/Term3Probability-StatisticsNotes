@@ -65,7 +65,7 @@ Where:
 ### How to get the values in exam questions
 - `H0` and `H1` come from the claim statement in the question (for example, "mean is 70" vs "mean is not 70").
 - `alpha` is usually provided; if not specified, many exam problems use `0.05` by default.
-- p-value is obtained from the test statistic output (table, calculator, software, or Python function).
+- p-value is obtained from test-statistic tables/calculators or approximated via simulation in Python.
 - For one-sample mean tests, you usually get sample size `n`, sample mean, and sample standard deviation from the data or summary.
 - For proportion tests, the question usually gives count of successes and total observations.
 - In chi-square tests, `O_i` are observed counts from the table; `E_i` are expected counts under `H0` (either directly given or computed from row/column totals).
@@ -78,12 +78,12 @@ Where:
 - A small p-value means the data are unusual under `H0`, not that the alternative is automatically practical or important.
 
 ## 4. Python Integration
-The companion code file shows how to run one-sample, two-sample, proportion, and chi-square tests using SciPy and statsmodels.
+The companion code file shows how to run one-sample, two-sample, proportion, and chi-square style analyses using only NumPy/Pandas and simulation-based logic.
 
 Typical tools used:
-- SciPy for t-tests and chi-square tests
-- statsmodels for proportion z-tests
-- NumPy for building contingency tables
+- NumPy for calculations, randomization tests, and Monte Carlo p-value approximation
+- Pandas for grouped tables and data handling
+- Matplotlib for optional visualization of simulation results
 
 ## 5. Question Patterns
 ### Theory questions
@@ -103,11 +103,11 @@ Typical tools used:
 - Use chi-square to decide whether two categorical variables appear associated.
 
 ### Python-based questions
-- Run a one-sample t-test on sample marks and interpret the p-value.
-- Test a sample proportion against a claimed percentage.
-- Compare two groups using an independent t-test.
-- Perform chi-square goodness-of-fit on category counts.
-- Perform chi-square independence testing on a contingency table.
+- Run a one-sample mean test using a simulation-based p-value and interpret it.
+- Test a sample proportion against a claimed percentage with binomial simulation.
+- Compare two groups using a permutation test.
+- Perform chi-square goodness-of-fit on category counts with Monte Carlo approximation.
+- Perform chi-square independence testing on a contingency table with permutation logic.
 - Write a short script that compares the decision for `alpha = 0.01`, `0.05`, and `0.10`.
 
 ## 6. Solved Examples

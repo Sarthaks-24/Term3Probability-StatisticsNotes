@@ -57,12 +57,12 @@ Added for clarity:
 - These distributions are often confused because they are all used in time/event questions.
 
 ## 4. Python Integration
-The companion code file shows how to simulate and visualize these models using NumPy, SciPy, and Matplotlib.
+The companion code file shows how to simulate and visualize these models using only NumPy and Matplotlib.
 
 Typical tools used:
 - NumPy for simulation
 - Matplotlib for plots
-- SciPy for distribution functions
+- NumPy formulas for probability/density calculations
 
 ## 5. Question Patterns
 ### Theory questions
